@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio MapelA - Andressa Vieira</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        /* Header/Topo */
+        .hero {
+            background: linear-gradient(135deg, #001f3f, #003d7a, #0056b3);
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.03);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            font-weight: 300;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5em;
+            font-weight: 300;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        /* Navegação */
+        nav {
+            background: linear-gradient(135deg, #0066cc, #0080ff);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li:nth-child(1) a {
+            background-color: rgba(0, 123, 255, 0.3);
+            border-color: rgba(0, 123, 255, 0.5);
+        }
+
+        nav ul li:nth-child(2) a {
+            background-color: rgba(0, 102, 204, 0.3);
+            border-color: rgba(0, 102, 204, 0.5);
+        }
+
+        nav ul li:nth-child(3) a {
+            background-color: rgba(0, 86, 179, 0.3);
+            border-color: rgba(0, 86, 179, 0.5);
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            display: block;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border: 2px solid transparent;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Seção Sobre Mim */
+        .section {
+            background: white;
+            margin: 40px 0;
+            padding: 60px 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            color: #0066cc;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #0066cc, transparent);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .about-image {
+            flex: 0 0 300px;
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        /* Seção Mapas */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: #f0f0f0;
+            border: 2px solid #0066cc;
+            color: #0066cc;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: #0066cc;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .maps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, #e0e0e0, #f5f5f5);
+            border: 2px dashed #0066cc;
+            border-radius: 10px;
+            padding: 60px 20px;
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .map-card.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .map-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .map-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .map-info {
+            padding: 25px;
+        }
+
+        .map-info h3 {
+            color: #003366;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .map-category {
+            display: inline-block;
+            background: linear-gradient(135deg, #0066cc, #0099ff);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .map-description {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        /* Footer/Contatos */
+        .contacts {
+            background: linear-gradient(135deg, #003366, #0066cc);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .contacts h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .social-link:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            border-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2em;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+
+            .section h2 {
+                font-size: 2em;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-image {
+                flex: 0 0 auto;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav ul li a {
+                width: 200px;
+                text-align: center;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Topo -->
+    <div class="hero">
+        <h1>Portfólio do projeto MapelA</h1>
+        <div class="subtitle">Mapeando e Construindo Histórias</div>
+    </div>
+
+    <!-- Navegação -->
+    <nav>
+        <ul>
+            <li><a href="#sobre">Sobre Mim</a></li>
+            <li><a href="#mapas">Mapas</a></li>
+            <li><a href="#contatos">Contatos</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Seção Sobre Mim -->
+        <section id="sobre" class="section">
+            <h2>Sobre Mim</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://i.ibb.co/7mvTjLP/foto-andressa.jpg" alt="Andressa Vieira - Cartógrafa">
+                </div>
+                </div>
+                <div class="about-text">
+                    <p>Olá! Sou Andressa Vieira, cartógrafa apaixonada por transformar dados geográficos em visualizações impactantes e informativas.</p>
+                    <p>Com expertise em mapeamento temático e artístico, desenvolvo projetos que combinam precisão técnica com estética visual, criando mapas que contam histórias e facilitam a compreensão de informações espaciais complexas.</p>
+                    <p>O projeto MapelA representa minha dedicação em criar soluções cartográficas inovadoras e personalizadas para diferentes necessidades e públicos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Mapas -->
+        <section id="mapas" class="section">
+            <h2>Mapas</h2>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="todos">Todos os Mapas</button>
+                <button class="filter-btn" data-filter="localizacao">Mapas de Localização</button>
+                <button class="filter-btn" data-filter="tematicos">Mapas Temáticos</button>
+                <button class="filter-btn" data-filter="artisticos">Mapas Artísticos</button>
+            </div>
+
+            <div class="maps-grid">
+                <div class="map-card" data-category="localizacao">
+                    <img src="https://i.ibb.co/2YFLpx0T/mapa-localizacao.jpg" alt="Mapa de localização da Reserva Biológica Guaribas">
+                    <div class="map-info">
+                        <h3>Localização da Reserva Biológica Guaribas (REBIO Guaribas)</h3>
+                        <p class="map-category">Mapa de Localização</p>
+                        <p class="map-description">Mapa de localização da Reserva Biológica Guaribas (REBIO Guaribas), Paraíba, destacando os setores SEMA 1, SEMA 2 e SEMA 3.</p>
+                    </div>
+                </div>
+
+                <div class="map-card" data-category="tematicos">
+                    <img src="https://i.ibb.co/ynRn9cx0/mapa-uso-cobertura.jpg" alt="Mapas temáticos de uso e cobertura do solo - Reserva Biológica Guaribas">
+                    <div class="map-info">
+                        <h3>Uso e Cobertura do Solo - Reserva Biológica Guaribas (PB)</h3>
+                        <p class="map-category">Mapa Temático</p>
+                        <p class="map-description">Mapas temáticos de uso e cobertura do solo no entorno da Reserva Biológica Guaribas (PB) nos anos de 1990, 2000, 2003, 2010, 2020 e 2023, elaborados com base nos dados do MapBiomas (Coleção 9).</p>
+                    </div>
+                </div>
+
+                <div class="map-card" data-category="tematicos">
+                    <img src="https://i.ibb.co/F4cVT8Np/mapa-fragmentos.jpg" alt="Mapa de fragmentos de vegetação nativa preservados - Reserva Biológica Guaribas">
+                    <div class="map-info">
+                        <h3>Fragmentos de Vegetação Nativa Preservados - REBIO Guaribas (PB)</h3>
+                        <p class="map-category">Mapa Temático</p>
+                        <p class="map-description">Mapa dos fragmentos de vegetação nativa preservados no entorno da Reserva Biológica Guaribas (PB) identificados pela interseção dos mapas de uso e cobertura do solo de 1990 e 2023.</p>
+                    </div>
+                </div>
+
+                <div class="map-card" data-category="tematicos">
+                    <img src="https://i.ibb.co/jPCrFmv5/mapa-ampliacao.jpg" alt="Mapa de limites atuais e proposta de ampliação da REBIO Guaribas">
+                    <div class="map-info">
+                        <h3>Limites Atuais e Proposta de Ampliação da REBIO Guaribas</h3>
+                        <p class="map-category">Mapa Temático</p>
+                        <p class="map-description">Mapa dos limites atuais (esquerda) e proposta de ampliação (direita) da REBIO Guaribas, com destaque para os fragmentos de vegetação nativa a serem incorporados (possível SEMA 4).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contatos -->
+    <section id="contatos" class="contacts">
+        <h2>Contatos</h2>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/andressa-vieira-98a5007a/" target="_blank" class="social-link">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+                LinkedIn
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Filtros de mapas
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const mapCards = document.querySelectorAll('.map-card');
+        
+        // Função para mostrar mapas com base no filtro
+        function filterMaps(category) {
+            mapCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                
+                if (category === 'todos' || cardCategory === category) {
+                    card.classList.add('show');
+                } else {
+                    card.classList.remove('show');
+                }
+            });
+        }
+        
+        // Mostrar todos os mapas inicialmente
+        filterMaps('todos');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active de todos
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Adiciona active no clicado
+                this.classList.add('active');
+                
+                // Filtra os mapas
+                const filter = this.getAttribute('data-filter');
+                filterMaps(filter);
+            });
+        });
+
+        // Scroll suave para navegação
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
